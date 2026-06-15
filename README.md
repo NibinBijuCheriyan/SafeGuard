@@ -4,7 +4,7 @@ SpaceGuard is a local, lightweight desktop-web utility designed to help users sc
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 
 *   **Deep Folder Scanning**: Recursively scans any custom directory path, calculates size distributions, and displays child directories sorted by their storage impact.
 *   **Contextual Explanations**: Tells you exactly what standard project files and directories (like `.git`, `node_modules`, `.next`, `dist`, `__pycache__`) are used for and whether they are safe to delete.
@@ -15,7 +15,7 @@ SpaceGuard is a local, lightweight desktop-web utility designed to help users sc
 
 ---
 
-## 🛠️ Architecture & Tech Stack
+##  Architecture & Tech Stack
 
 ```
    ┌──────────────────────────────┐
@@ -42,7 +42,7 @@ SpaceGuard is a local, lightweight desktop-web utility designed to help users sc
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 hahfun/
@@ -63,7 +63,7 @@ hahfun/
 
 ---
 
-## 💻 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -92,7 +92,7 @@ npm run dev
 
 ---
 
-## 🛡️ Safety & Policies
+##  Safety & Policies
 
 SpaceGuard prioritizes file safety and security:
 *   **Safe-to-Wipe Labels**: Folders are evaluated using pre-defined file/folder dictionaries. Only transient logs, caches, and build targets are labeled **"Safe to clean"**.

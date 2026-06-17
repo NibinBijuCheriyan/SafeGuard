@@ -1,100 +1,160 @@
-# SpaceGuard 🛡️ — Folder & Program Footprint Analyzer
+# SafeGuard 🛡️
 
-SpaceGuard is a local, lightweight desktop-web utility designed to help users scan, analyze, and optimize their storage footprint. By combining a Node.js Express backend (to interface with the operating system) and a sleek glassmorphic React frontend, SpaceGuard allows you to identify what folders do, inspect application cache directories, and safely clean up junk files with one-click path locating.
+**A local, privacy-first storage analyzer and cleaner for developers.**
 
----
-
-##  Key Features
-
-*   **Deep Folder Scanning**: Recursively scans any custom directory path, calculates size distributions, and displays child directories sorted by their storage impact.
-*   **Contextual Explanations**: Tells you exactly what standard project files and directories (like `.git`, `node_modules`, `.next`, `dist`, `__pycache__`) are used for and whether they are safe to delete.
-*   **Connected App footprinting**: Detects installed applications (Google Chrome, VS Code, Discord, Spotify, NPM cache, Python PIP) and reports their hidden AppData/cache footprint.
-*   **One-Click Path Finder**: Launch native Windows Explorer (or macOS Finder / Linux file managers) exactly at the target file or folder's directory with a single click.
-*   **Quick Clean Center**: A single panel to instantly wipe safe-to-delete caches, temp files, or build directories to reclaim gigabytes of storage.
-*   **System Protection Safeguards**: Prevents accidental deletion of critical directories (such as `C:\`, `C:\Windows`, system folders, or the user's primary folders).
+SafeGuard helps you understand exactly what's consuming your disk space — from bloated `node_modules` trees to hidden app caches — and safely reclaim it, all without sending a single byte to the cloud.
 
 ---
 
-##  Architecture & Tech Stack
+## Why SafeGuard?
+
+Developer machines accumulate gigabytes of invisible clutter: build artifacts, framework caches, dependency trees, and application logs that silently pile up over time. Standard OS tools tell you *how much* space is used. SafeGuard tells you *why* — and what you can safely remove.
+
+---
+
+## Features
+
+### 🔍 Deep Folder Scanning
+Recursively traverses any directory path, calculates size distributions, and presents child directories ranked by storage impact. Instantly surface the heaviest offenders in any project.
+
+### 💡 Contextual Explanations
+SafeGuard doesn't just show sizes — it explains what each directory *is*. Standard folders like `.git`, `node_modules`, `.next`, `dist`, and `__pycache__` are identified with plain-English descriptions and a clear safe-to-delete assessment.
+
+### 📱 Connected App Footprinting
+Detects installed applications (Google Chrome, VS Code, Discord, Spotify, NPM, Python pip) and surfaces their hidden `AppData` and cache footprints — the ones that never show up in "Add or Remove Programs."
+
+### 📂 One-Click Path Finder
+Opens your native file manager (Windows Explorer, macOS Finder, or Linux file manager) directly at any scanned folder — no manual navigation required.
+
+### 🧹 Quick Clean Center
+A dedicated panel to wipe safe-to-delete caches, temp files, and build artifacts in a single action. Reclaim gigabytes in seconds.
+
+### 🛡️ System Protection Safeguards
+Deletion operations are protected by a hard exclusion list. Critical paths — `C:\`, `C:\Windows`, system directories, and root user folders — are blocked at the API level, not just the UI.
+
+---
+
+## Tech Stack
 
 ```
-   ┌──────────────────────────────┐
-   │        React Client          │  <-- styled with CSS Glassmorphism
-   │      (localhost:3000)        │
-   └──────────────┬───────────────┘
-                  │  HTTP / REST APIs
-                  ▼
-   ┌──────────────────────────────┐
-   │    Express Node.js Server    │
-   │      (localhost:5000)        │
-   └──────┬───────────────┬───────┘
-          │               │
-          │ fs / path     │ child_process (explorer.exe / rm)
-          ▼               ▼
-   ┌──────────────┐┌──────────────┐
-   │ File System  ││ OS Utilities │
-   └──────────────┘└──────────────┘
+┌──────────────────────────────┐
+│        React Frontend        │  ← Vite + Glassmorphic CSS
+│       (localhost:3000)       │
+└──────────────┬───────────────┘
+               │  HTTP / REST
+               ▼
+┌──────────────────────────────┐
+│    Express / Node.js API     │
+│       (localhost:5000)       │
+└──────┬───────────────┬───────┘
+       │               │
+  fs / path     child_process
+       │               │
+       ▼               ▼
+ File System      OS Utilities
+                (Explorer / Finder / rm)
 ```
 
-*   **Frontend**: React, Vite, Lucide Icons, and Vanilla CSS Grid/Flexbox styling.
-*   **Backend**: Node.js, Express, CORS, and child process execution.
-*   **OS Integrations**: Shell/Registry command execution for opening directory locations natively.
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, Lucide Icons, CSS Grid / Flexbox |
+| Backend | Node.js, Express, CORS |
+| OS Integration | `child_process` — native file manager launchers, safe delete |
 
 ---
 
-##  Project Structure
+## Project Structure
 
-```text
-hahfun/
-├── backend/                  # Node.js backend directory
-│   ├── package.json          # Express server configuration
-│   └── server.js             # OS APIs, File scanning, Explorer launchers
-├── frontend/                 # React frontend directory
+```
+safeguard/
+├── backend/
+│   ├── server.js          # Core API — scanning, cleaning, OS integrations
+│   └── package.json
+├── frontend/
 │   ├── src/
-│   │   ├── App.jsx           # Main Dashboard and state controller
-│   │   ├── index.css         # Modern glassmorphism design tokens
-│   │   └── main.jsx          # React entry point
-│   ├── index.html            # Webpage container loading Google Fonts
-│   ├── vite.config.js        # Vite runner + backend API Proxy configuration
-│   └── package.json          # React dev packages
-├── package.json              # Workspace root coordinator (Concurrent running)
-└── README.md                 # Project documentation
+│   │   ├── App.jsx        # Main dashboard and state controller
+│   │   ├── index.css      # Glassmorphic design tokens
+│   │   └── main.jsx       # React entry point
+│   ├── index.html
+│   ├── vite.config.js     # Dev server + API proxy config
+│   └── package.json
+├── package.json           # Workspace root — concurrent dev runner
+└── README.md
 ```
 
 ---
 
-##  Getting Started
+## Getting Started
 
 ### Prerequisites
 
-*   [Node.js](https://nodejs.org/) (version 18+ recommended)
-*   [NPM](https://www.npmjs.com/)
+- [Node.js](https://nodejs.org/) v18 or later
+- npm
 
 ### Installation
 
-1.  Clone or download this repository.
-2.  Open your terminal inside the project root directory (`hahfun/`) and run the setup script to install dependencies for the root, frontend, and backend environments:
+Clone the repository and install all dependencies in one command:
 
-    ```bash
-    npm run install-all
-    ```
+```bash
+git clone https://github.com/NibinBijuCheriyan/SafeGuard.git
+cd SafeGuard
+npm run install-all
+```
 
-### Running the Application
-
-Start both the API server and the React frontend concurrently:
+### Running Locally
 
 ```bash
 npm run dev
 ```
 
-*   **Frontend Client**: [http://localhost:3000](http://localhost:3000)
-*   **Express API Server**: [http://localhost:5000](http://localhost:5000)
+This starts both servers concurrently:
+
+| Service | URL |
+|---|---|
+| React Frontend | http://localhost:3000 |
+| Express API | http://localhost:5000 |
 
 ---
 
-##  Safety & Policies
+## Safety & Privacy
 
-SpaceGuard prioritizes file safety and security:
-*   **Safe-to-Wipe Labels**: Folders are evaluated using pre-defined file/folder dictionaries. Only transient logs, caches, and build targets are labeled **"Safe to clean"**.
-*   **System Exclusions**: The deletion endpoint automatically denies commands targeting critical drives, directories (e.g. `C:\Windows`), or root profile pages.
-*   **No Auto-Deletion**: Cleanup operations are only executed at your explicit command. SpaceGuard defaults to opening folders in File Explorer so you can manually review files.
+SafeGuard is built with a safety-first philosophy.
+
+- **No network requests.** Everything runs locally on your machine. No telemetry, no analytics, no external API calls.
+- **Safe-to-wipe classification.** Folders are evaluated against a curated dictionary. Only transient caches, build outputs, and log directories are ever labeled *"Safe to clean."*
+- **Hard system exclusions.** The delete endpoint rejects any request targeting critical system paths at the server level — independently of the UI state.
+- **Manual review by default.** Cleanup operations open folders in your native file manager so you can inspect before committing. Auto-deletion is never the default.
+
+---
+
+## Roadmap
+
+- [ ] macOS and Linux app cache detection
+- [ ] Scheduled scan reports
+- [ ] Visual treemap for storage breakdown
+- [ ] `.safeguardignore` support for custom exclusions
+- [ ] Electron wrapper for standalone desktop distribution
+
+---
+
+## Contributing
+
+Contributions are welcome. Please open an issue to discuss any significant changes before submitting a pull request.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m 'Add your feature'`)
+4. Push to the branch (`git push origin feature/your-feature`)
+5. Open a Pull Request
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+  Built by <a href="https://github.com/NibinBijuCheriyan">Nibin Biju Cheriyan</a> &nbsp;·&nbsp; Give it a ⭐ if it helped you reclaim your disk!
+</div>
